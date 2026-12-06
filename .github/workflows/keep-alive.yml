@@ -1,0 +1,11 @@
+name: Keep Render awake
+on:
+  schedule:
+    - cron: "*/10 * * * *"      # every 10 minutes (GitHub may run it a few minutes late)
+  workflow_dispatch:             # lets you run it by hand from the Actions tab
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping the health page
+        run: curl -fsS --max-time 90 --retry 3 --retry-delay 20 https://qr-attendance-84im.onrender.com/healthz

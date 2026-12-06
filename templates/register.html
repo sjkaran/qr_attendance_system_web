@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block mainclass %}auth{% endblock %}{% block body %}<section class="authwrap"><div class="authart"><span class="chip">For faculty</span><h1>Faculty sign-up</h1><p class="mut">Create your faculty account to run live, un-fakeable attendance sessions.</p><div class="perks"><span>⚡ Code changes every 0.5 s</span><span>🔐 Passkey verified</span><span>📊 Live reports</span></div><div class="qrart" data-qrart aria-hidden="true"></div></div><div><form method="post" class="card">
+<label>Full name<input name="name" required></label><label>Username<input name="username" required></label>
+<label>Password<input name="password" type="password" minlength="8" required></label><label>Faculty invite code<input name="invite" required autocomplete="off"></label>
+<div class="actions"><button>Create account</button><div class="alt"><a class="btn ghost" href="/login">Back to log in</a></div></div></form></div></section>{% endblock %}

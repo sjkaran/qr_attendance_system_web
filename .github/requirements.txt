@@ -1,0 +1,6 @@
+flask
+pandas
+openpyxl
+gunicorn
+psycopg2-binary
+webauthn
