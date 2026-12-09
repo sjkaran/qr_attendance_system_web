@@ -5,7 +5,7 @@ services:
     plan: free
     region: singapore
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn app:app --preload --workers 2 --threads 4 --bind 0.0.0.0:$PORT
+    startCommand: gunicorn app:app --preload --workers 1 --threads 8 --timeout 60 --bind 0.0.0.0:$PORT
     healthCheckPath: /healthz
     envVars:
       - key: PYTHON_VERSION
@@ -13,7 +13,7 @@ services:
       - key: SECRET_KEY
         generateValue: true
       - key: DATABASE_URL
-        fromDatabase: {name: attendance-db, property: connectionString}
+        sync: false            # paste your Neon (or other) Postgres connection string in the Render dashboard
       - key: FACULTY_USER
         sync: false
       - key: FACULTY_PASS
@@ -22,7 +22,3 @@ services:
         sync: false
       - key: FACULTY_INVITE
         sync: false
-databases:
-  - name: attendance-db
-    plan: free
-    region: singapore
