@@ -24,8 +24,8 @@ GRACE_SLOTS = int(os.environ.get("GRACE_SLOTS", 6))   # codes up to ~2 s old are
 CHECK_IP = os.environ.get("CHECK_IP", "0") == "1"   # require student on teacher's network
 DB = os.environ.get("DB_PATH", "attendance.db")
 
-app = Flask(__name__)
-ON_RENDER = bool(os.environ.get("RENDER"))
+app = Flask(__name__, static_folder="public/static")
+ON_RENDER = bool(os.environ.get("RENDER") or os.environ.get("VERCEL"))
 if ON_RENDER and not os.environ.get("SECRET_KEY"): raise SystemExit("SECRET_KEY must be set in production")
 app.secret_key = os.environ.get("SECRET_KEY", "dev-only-secret")
 app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)     # real client IP / https behind the host's proxy
