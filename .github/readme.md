@@ -4,7 +4,7 @@ A classroom attendance system built to stop proxy attendance. The faculty screen
 
 ![Python](https://img.shields.io/badge/python-3.12-3776AB) ![Flask](https://img.shields.io/badge/flask-3.x-000000) ![WebAuthn](https://img.shields.io/badge/auth-WebAuthn%20passkeys-3730A3) ![Database](https://img.shields.io/badge/db-PostgreSQL%20%7C%20SQLite-336791) ![Hosting](https://img.shields.io/badge/deploy-Render%20free%20tier-46E3B7)
 
-[Click for the Live site]([https://qr-attendance-84im.onrender.com/login](https://qr-attendance-zero-one17.vercel.app/login))
+[Click for the Live site](https://qr-attendance-84im.onrender.com/login](https://qr-attendance-zero-one17.vercel.app/login))
 
 ---
 
